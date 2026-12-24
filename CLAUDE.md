@@ -30,7 +30,7 @@ WordPress instance it replaces can be decommissioned — see `docs/deploy.md`.
 - After any change to `src/` or `eleventy.config.js`, run `npm run build && npm run linkcheck`.
 - Never edit `_site/` by hand. Never commit it.
 - No CSS frameworks, no JS frameworks. Plain CSS with custom properties in the `:root` block at
-  the top of `src/css/site.css`. JS only where unavoidable (currently: `src/js/nav.js` alone).
+  the top of `src/css/site.css`. JS only where unavoidable (currently: `src/js/nav.js`, the header nav, and `src/js/gallery.js`, the news photo viewer).
 - The site must stay fully usable with JavaScript disabled, and make no external requests at
   runtime (no CDN fonts, scripts or analytics).
 - `tools/scrape/` is a one-off migration tool; do not run it again unless explicitly asked.

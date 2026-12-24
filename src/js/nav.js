@@ -1,4 +1,4 @@
-// The only script on the site: collapses the header nav on narrow screens.
+// Collapses the header nav on narrow screens.
 // Without it the nav stays visible, so every page remains navigable.
 (function () {
   var toggle = document.querySelector('.nav-toggle');

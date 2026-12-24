@@ -12,8 +12,8 @@ layout: layouts/base.njk
   </header>
 
   {% if cover %}
-  <div class="wrap wrap--prose news-item__cover">
-    <img src="{{ cover }}" alt="{{ title }}" class="img--wide">
+  <div class="wrap wrap--prose news-item__cover" data-lightbox>
+    <a href="{{ cover }}"><img src="{{ cover }}" alt="{{ title }}" class="img--wide"></a>
   </div>
   {% endif %}
 
@@ -24,7 +24,7 @@ layout: layouts/base.njk
   {% if photos %}
   <section class="wrap wrap--prose section">
     <h2 class="section__title">Photos</h2>
-    <ul class="gallery">
+    <ul class="gallery" data-lightbox>
       {% for photo in photos %}
       <li><a href="{{ photo }}"><img src="{{ photo }}" alt="" loading="lazy"></a></li>
       {% endfor %}
@@ -54,3 +54,4 @@ layout: layouts/base.njk
   </section>
   {% endif %}
 </article>
+{% if cover or photos %}<script src="/js/gallery.js" defer></script>{% endif %}
