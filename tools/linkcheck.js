@@ -75,7 +75,8 @@ for (const file of htmlFiles) {
       continue;
     }
     checked++;
-    const [urlPath, fragment] = value.split('#');
+    const [urlWithQuery, fragment] = value.split('#');
+    const urlPath = urlWithQuery.split('?')[0];
     const abs = urlPath.startsWith('/')
       ? urlPath
       : path.posix.normalize(path.posix.join(path.posix.dirname(here), urlPath));

@@ -6,6 +6,8 @@
 // documented in content/SCHEMA.md.
 
 import path from 'node:path';
+import fs from 'node:fs';
+import crypto from 'node:crypto';
 import siteData from './src/_data/site.js';
 
 // --- routing ---------------------------------------------------------------
@@ -259,6 +261,14 @@ export default function (eleventyConfig) {
   // --- filters -------------------------------------------------------------
 
   // Resolves an author string to a person by `name` or `aliases`.
+  // Cache busting: '/css/site.css' | v -> '/css/site.css?v=<hash of the file>'.
+  // The host caches assets for 10 minutes; without this a visitor can get new
+  // HTML/JS with the old stylesheet (seen 24 Dec 2026: the photo viewer unstyled).
+  eleventyConfig.addFilter('v', (url) => {
+    const file = path.join('src', url);
+    const hash = crypto.createHash('md5').update(fs.readFileSync(file)).digest('hex').slice(0, 8);
+    return `${url}?v=${hash}`;
+  });
   eleventyConfig.addFilter('personByName', (name) => peopleByName.get(name) ?? null);
   eleventyConfig.addFilter('personBySlug', (slug) => peopleBySlug.get(slug) ?? null);
   eleventyConfig.addFilter('areaBySlug', (slug) => areasBySlug.get(slug) ?? null);

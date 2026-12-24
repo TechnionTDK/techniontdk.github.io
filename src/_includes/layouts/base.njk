@@ -6,7 +6,7 @@
 <title>{% if title %}{{ title }} — {{ site.short_name }}{% else %}{{ site.name }}{% endif %}</title>
 <meta name="description" content="{{ description or site.description }}">
 {% if site.favicon %}<link rel="icon" href="{{ site.favicon }}" type="image/png">{% endif %}
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="{{ '/css/site.css' | v }}">
 <link rel="alternate" type="application/rss+xml" title="{{ site.name }} news" href="/feed.xml">
 </head>
 <body>
@@ -16,6 +16,6 @@
 {{ content | safe }}
 </main>
 {% include "partials/footer.njk" %}
-<script src="/js/nav.js" defer></script>
+<script src="{{ '/js/nav.js' | v }}" defer></script>
 </body>
 </html>

@@ -54,4 +54,4 @@ layout: layouts/base.njk
   </section>
   {% endif %}
 </article>
-{% if cover or photos %}<script src="/js/gallery.js" defer></script>{% endif %}
+{% if cover or photos %}<script src="{{ '/js/gallery.js' | v }}" defer></script>{% endif %}
