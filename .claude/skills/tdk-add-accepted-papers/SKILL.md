@@ -5,7 +5,7 @@ description: File an accepted or published paper in content/publications/ and an
 
 # Announce accepted papers
 
-Updated: 2026-09-17
+Updated: 2026-12-24
 
 ## Ask first
 - **Which research areas?** Only when the fit is not obvious from the title. `areas` is
@@ -31,6 +31,9 @@ fields `content/SCHEMA.md` already answers.
 - **2026-09-10 — the news body must not restate title and authors.** The item points at the
   paper with `publications:` and the layout renders the full record under a "Papers" heading.
   The body keeps only the human part: where it was accepted, and the congratulations.
+- **2026-12-24 — when the abstract is known, the body adds a sentence or a sentence and a half
+  on what the paper is about**, after "accepted to X". Plain language for an academic reader
+  outside the paper's field: no jargon, no method names. Still no title or authors.
 - **2026-09-10 — `areas` is optional** (schema changed). A paper with no areas is listed on
   `/publications/` but on no area page. `npm run validate` lists these so they can be swept.
 - **2026-09-10 — `status: to-appear` means the venue has not happened yet**, not "no citation

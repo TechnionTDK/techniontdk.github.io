@@ -1,5 +1,6 @@
 ---
 name: Yuval Lubarsky
+aliases: [Yuval Lev Lubarsky]
 group: phd
 status: active
 degree: Ph.D.
